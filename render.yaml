@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: telegram-auth-render
+    env: node
+    buildCommand: npm install
+    startCommand: node server.mjs
+    plan: free
+    envVars:
+      - key: TG_API_ID
+        sync: false
+      - key: TG_API_HASH
+        sync: false
+      - key: DB_PATH
+        value: /data/sessions.db
+    healthCheckPath: /healthz
